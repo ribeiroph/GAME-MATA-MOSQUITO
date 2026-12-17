@@ -3,62 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
-
+    <title>Mata Mosquito</title>
     <link rel="stylesheet" href="style.css">
-
-    <script>
-
-        function iniciarJogo() {
-            var nivel = document.getElementById('nivel').value;
-
-            if(nivel === '') {
-                alert('Selecione um nível para iniciar o jogo');
-                return false;
-            }
-
-            // Corrigido: location estava escrito como locaton
-            window.location.href = 'app.html?' + nivel;
-        }
-
-    </script>
 </head>
-<body>
+<body class="tela">
+    <main class="cartao">
+        <img src="imagens/mosca.svg" alt="" width="120" height="120">
+        <h1>Mata Mosquito</h1>
+        <p>Acerte os mosquitos antes que eles sumam. Você tem 3 vidas e precisa aguentar 15 segundos.</p>
 
-    <div class="container">
-        <div class="row">
-            <div class="col">
-                <div class="d-flex justify-content-center">
-                    <img src="imagens/game.png" alt="Imagem do jogo">
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col">
-                <div class="d-flex justify-content-center">
-                    <div class="mb-2">
-                        <select class="form-control" id="nivel">
-                            <option value="">-- Selecione o nível --</option>
-                            <option value="normal">Normal</option>
-                            <option value="dificil">Difícil</option>
-                            <option value="chucknorris">Chuck Norris</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="row">
-            <div class="col">
-                <div class="d-flex justify-content-center">
-                    <button type="button" class="btn btn-danger btn-lg" onclick="iniciarJogo()">Iniciar Jogo</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
+        <form action="app.html">
+            <label for="nivel">Nível</label>
+            <select id="nivel" name="nivel">
+                <option value="normal">Normal</option>
+                <option value="dificil">Difícil</option>
+                <option value="chucknorris">Chuck Norris</option>
+            </select>
+            <button type="submit">Iniciar jogo</button>
+        </form>
+    </main>
 </body>
 </html>

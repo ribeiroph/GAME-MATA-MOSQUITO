@@ -1,116 +1,78 @@
+const TEMPO_DE_JOGO = 15; // segundos
+const VIDAS = 3;
 
-var altura = 0
-var largura = 0
-var vidas = 1
-var tempo = 15
-
-var criaMosquitoTempo = 1500
-
-var nivel = window.location.search
-nivel = nivel.replace('?', '')
-
-if(nivel === 'normal') {
-	//1500
-	criaMosquitoTempo = 1500
-} else if(nivel === 'dificil') {
-	//1000
-	criaMosquitoTempo = 1000
-} else if (nivel === 'chucknorris') {
-	//750
-	criaMosquitoTempo = 750
+// Tempo, em milissegundos, que cada mosquito fica na tela
+const INTERVALO_POR_NIVEL = {
+	normal: 1500,
+	dificil: 1000,
+	chucknorris: 750
 }
 
-function ajustaTamanhoPalcoJogo() {
-	altura = window.innerHeight
-	largura = window.innerWidth
+const palco = document.getElementById('palco')
+const painelVidas = document.getElementById('vidas')
+const visorTempo = document.getElementById('cronometro')
 
-	console.log(largura, altura)
+const nivel = new URLSearchParams(window.location.search).get('nivel')
+const intervalo = INTERVALO_POR_NIVEL[nivel] || INTERVALO_POR_NIVEL.normal
+
+let tempo = TEMPO_DE_JOGO
+let vidas = VIDAS
+let mosquito = null
+
+function sortear(limite) {
+	return Math.floor(Math.random() * limite)
 }
 
-ajustaTamanhoPalcoJogo()
+function criarMosquito() {
+	const tamanho = 50 + sortear(3) * 20 // 50, 70 ou 90 px
 
-var cronometro = setInterval(function() {
+	mosquito = document.createElement('img')
+	mosquito.src = 'imagens/mosca.svg'
+	mosquito.alt = 'Mosquito'
+	mosquito.className = 'mosquito'
+	mosquito.draggable = false
+	mosquito.style.width = tamanho + 'px'
+	mosquito.style.left = sortear(Math.max(1, palco.clientWidth - tamanho)) + 'px'
+	mosquito.style.top = sortear(Math.max(1, palco.clientHeight - tamanho)) + 'px'
+	if (sortear(2)) mosquito.classList.add('espelhado')
 
-	tempo -= 1
+	// pointerdown responde no toque, sem esperar soltar o dedo ou o botão
+	mosquito.addEventListener('pointerdown', matarMosquito)
+	palco.appendChild(mosquito)
+}
 
-	if(tempo < 0) {
-		clearInterval(cronometro)
-		clearInterval(criaMosca)
-		window.location.href = 'vitoria.html'
-	} else {
-		document.getElementById('cronometro').innerHTML = tempo
+function matarMosquito() {
+	mosquito.remove()
+	mosquito = null
+}
+
+function perderVida() {
+	vidas--
+	painelVidas.children[VIDAS - 1 - vidas].src = 'imagens/coracao_vazio.svg'
+	painelVidas.setAttribute('aria-label', `${vidas} vidas restantes`)
+}
+
+function terminar(pagina) {
+	clearInterval(cronometro)
+	clearInterval(geradorDeMosquitos)
+	window.location.replace(pagina)
+}
+
+const geradorDeMosquitos = setInterval(() => {
+	// Se o mosquito anterior ainda está na tela, ele escapou
+	if (mosquito) {
+		matarMosquito()
+		perderVida()
+		if (vidas === 0) return terminar('fim_de_jogo.html')
 	}
-	
+	criarMosquito()
+}, intervalo)
+
+const cronometro = setInterval(() => {
+	tempo--
+	visorTempo.textContent = tempo
+	if (tempo === 0) terminar('vitoria.html')
 }, 1000)
 
-
-function posicaoRandomica() {
-
-
-	//remover o mosquito anterior (caso exista)
-	if(document.getElementById('mosquito')) {
-		document.getElementById('mosquito').remove()
-
-		//console.log('elemento selecionado foi: v' + vidas)
-		if(vidas > 3) {
-
-			window.location.href = 'fim_de_jogo.html'
-		} else {
-			document.getElementById('v' + vidas).src = "imagens/coracao_vazio.png"
-
-			vidas++
-		}
-	}
-
-	var posicaoX = Math.floor(Math.random() * largura) - 90
-	var posicaoY = Math.floor(Math.random() * altura) - 90
-
-	posicaoX = posicaoX < 0 ? 0 : posicaoX
-	posicaoY = posicaoY < 0 ? 0 : posicaoY
-
-	console.log(posicaoX, posicaoY)
-
-	//criar o elemento html
-	var mosquito = document.createElement('img')
-	mosquito.src = 'imagens/mosca.png'
-	mosquito.className = tamanhoAleatorio() + ' ' + ladoAleatorio()
-	mosquito.style.left = posicaoX + 'px'
-	mosquito.style.top = posicaoY + 'px'
-	mosquito.style.position = 'absolute'
-	mosquito.id = 'mosquito'
-	mosquito.onclick = function() {
-		this.remove()
-	}
-
-	document.body.appendChild(mosquito)
-
-}
-
-function tamanhoAleatorio() {
-	var classe = Math.floor(Math.random() * 3)
-	
-	switch(classe) {
-		case 0:
-			return 'mosquito1'
-		
-		case 1:
-			return 'mosquito2'
-
-		case 2:
-			return 'mosquito3'
-	}
-}
-
-function ladoAleatorio() {
-	var classe = Math.floor(Math.random() * 2)
-	
-	switch(classe) {
-		case 0:
-			return 'ladoA'
-		
-		case 1:
-			return 'ladoB'
-
-	}
-}
-
+visorTempo.textContent = tempo
+criarMosquito()

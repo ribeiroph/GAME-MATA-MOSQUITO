@@ -1,33 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Jogando | Mata Mosquito</title>
     <link rel="stylesheet" href="style.css">
-    <script src="app.js"></script>
-
 </head>
-<body onresize="ajustaTamanhoPalcoJogo()">
+<body class="jogo">
+    <div id="palco"></div>
 
     <div class="painel">
-        <div class="vidas">
-            <img id="v1" src="imagens/coracao_cheio.png">
-            <img id="v2" src="imagens/coracao_cheio.png">
-            <img id="v3" src="imagens/coracao_cheio.png">
+        <div id="vidas" role="img" aria-label="3 vidas restantes">
+            <img src="imagens/coracao_cheio.svg" alt="">
+            <img src="imagens/coracao_cheio.svg" alt="">
+            <img src="imagens/coracao_cheio.svg" alt="">
         </div>
-
-        <div class="cronometro">Tempo restante: <span id="cronometro">13</span></div>
+        <div>Tempo restante: <strong id="cronometro">15</strong></div>
     </div>
 
-    <script>
-        document.getElementById('cronometro').innerHTML = tempo
-
-        var criaMosca = setInterval(function() { 
-            posicaoRandomica()
-        }, criaMosquitoTempo)
-    </script>
-
-        <img src="imagens/mosca.png" class="mosquito1 ladoB" id="mosquito" style="left: 537px; top: 546px; position: absolute;">
+    <script src="app.js"></script>
 </body>
 </html>
